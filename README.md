@@ -1,15 +1,65 @@
-[![License: Unlicense](https://img.shields.io/badge/license-Unlicense-blue.svg)](http://unlicense.org/) ![Test Status](https://github.com/urbanoanderson/coding-challenges/actions/workflows/dotnet.yml/badge.svg) [![Codacy Badge](https://app.codacy.com/project/badge/Grade/85f6e203a530421d8a20533f7d47b4f2)](https://www.codacy.com/gh/urbanoanderson/coding-challenges/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=urbanoanderson/coding-challenges&amp;utm_campaign=Badge_Grade)
+[![CI](https://github.com/urbanoanderson/coding-challenges/actions/workflows/ci.yml/badge.svg)](https://github.com/urbanoanderson/coding-challenges/actions/workflows/ci.yml)
+![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)
+![C#](https://img.shields.io/badge/C%23-13-239120?logo=csharp)
+[![License: Unlicense](https://img.shields.io/badge/license-Unlicense-blue.svg)](LICENSE.txt)
 
 # Coding Challenges
 
-## About
+A collection of C# implementations for algorithms, data structures, and programming challenges from sources such as [HackerRank](https://www.hackerrank.com/), [Codility](https://www.codility.com/), and books.
 
-This project has implementations of various algorithms and data structures as well as a compilation of solutions for different programming challenges available at websites such as [HackerRank](https://www.hackerrank.com/), [Codility](https://www.codility.com/), books and other places. It's purpose is for mental refresh studies on algorithms as well as unit testing and TDD practices. Solutions made in my spare time and may not necessarily be optimal.
+The repository is intended for algorithm practice and experimentation with unit testing and test-driven development. Solutions prioritize learning and clarity and may not always be optimal.
 
-When I begin to solve a challenge in this repository a branch is created for it. First, I create the empty challenge class with some essential interface methods. Then I create a unit test class with testcases for many different scenarios. After that I implement a solution for the challenge that passes all the unit tests and finally merge the challenge branch to master.
+## Project structure
 
-## To Run
+- `Algorithms/` contains searching, graph, and sorting algorithms.
+- `DataStructures/` contains common data structure implementations.
+- `Solutions/` contains solutions to individual coding challenges.
+- `Common/` contains shared test and utility helpers.
 
-### .NET
+Implementation and NUnit test files are kept together and use the `_Tests.cs` suffix for tests.
 
-To run challenges implemented in .NET run command `dotnet test`
+## Requirements
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Git
+
+## Setup
+
+```powershell
+git clone https://github.com/urbanoanderson/coding-challenges.git
+cd coding-challenges
+dotnet restore
+dotnet build
+```
+
+## Running tests
+
+Run all tests:
+
+```powershell
+dotnet test
+```
+
+Run a single test class or method by matching its fully qualified name:
+
+```powershell
+dotnet test --filter "FullyQualifiedName~CodingChallenges.Solutions.ArrayManipulation.ChallengeSolution_Tests"
+dotnet test --filter "FullyQualifiedName~CodingChallenges.Solutions.ArrayManipulation.ChallengeSolution_Tests.Tests"
+```
+
+The first command runs the class; the second narrows the run to its `Tests` method. Test case sources may cause one method to execute several cases.
+
+## Adding a challenge or solution
+
+1. Choose the appropriate folder: `Algorithms/`, `DataStructures/`, or `Solutions/`.
+2. For a coding challenge, copy `Solutions/TEMPLATE.cs` and `Solutions/TEMPLATE_Tests.cs`, then rename both files and their namespaces.
+3. Add the challenge source URL to the implementation file when one is available.
+4. Define representative test cases, including edge cases, before or alongside the implementation.
+5. Implement the solution and run its focused tests.
+6. Run `dotnet test` before opening a pull request.
+
+GitHub Actions builds the project and runs all tests on every push and on pull requests targeting `master`.
+
+## License
+
+This project is released under the [Unlicense](LICENSE.txt).
