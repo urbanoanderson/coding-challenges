@@ -30,6 +30,41 @@
                 "reveal": "always",
             },
             "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "add-new-challenge",
+            "command": "powershell.exe",
+            "type": "process",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\Scripts\\Add-NewChallenge.ps1",
+                "-ChallengeName",
+                "${input:challengeName}",
+                "-ChallengeLink",
+                "${input:challengeLink}",
+                "-OpenFiles"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "challengeName",
+            "type": "promptString",
+            "description": "Challenge name (for example, NonDivisibleSubset)"
+        },
+        {
+            "id": "challengeLink",
+            "type": "promptString",
+            "description": "Challenge link (optional)",
+            "default": ""
         }
     ]
 }

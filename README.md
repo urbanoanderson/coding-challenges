@@ -52,8 +52,8 @@ The first command runs the class; the second narrows the run to its `Tests` meth
 ## Adding a challenge or solution
 
 1. Choose the appropriate folder: `Algorithms/`, `DataStructures/`, or `Solutions/`.
-2. For a coding challenge, copy `Solutions/TEMPLATE.cs` and `Solutions/TEMPLATE_Tests.cs`, then rename both files and their namespaces.
-3. Add the challenge source URL to the implementation file when one is available.
+2. For a coding challenge, run the VS Code task `add-new-challenge` from **Terminal > Run Task**.
+3. Enter a challenge name and, optionally, its source URL. The task creates the implementation and test files, updates their namespaces, and opens both files in the editor.
 4. Define representative test cases, including edge cases, before or alongside the implementation.
 5. Implement the solution and run its focused tests.
 6. Run `dotnet test` before opening a pull request.
